@@ -53,15 +53,22 @@ def read_seismograms(filename):
 
 def phase_coherence_bootstrap (fdir, file_1, file_2, trange=[0, 1.7], n_boot=1000, frac_stations=0.8, ci_level=95, seed=42):
 
-    """ Function to calculate the phase coherence and its bootstrap interval, and to plot them with the displacement amplitude
+    """
+    Compute inter-station phase coherence and estimate profile uncertainties
+    via m-out-of-n bootstrap resampling of seismic stations.
 
+    Uncertainty in the coherence profiles is estimated by randomly drawing 80%
+    of the available stations without replacement across 1,000 iterations
+    (Politis & Romano, 1994; Bickel et al., 1997).
+
+    
     Perameter
     _________
 
     fdir          = folder of the final seismograms saved by data_processing
     file_1        = file name of the final target seismograms
     file_2        = file name of the final reference seismograms
-    trange        = time window segment to extract for spectral analysis in second, the same for all stations and all resamples
+    trange        = time window segment to extract for spectral analysis in second, the same for all stations and all resamples, (default: [0, 1.7])
     n_boot        = number of bootstrap resamples
     frac_stations = fraction of stations kept in each resample, drawn without replacement
     ci_level      = confidence level, in percent
@@ -73,6 +80,15 @@ def phase_coherence_bootstrap (fdir, file_1, file_2, trange=[0, 1.7], n_boot=100
     xc           = phase coherence of all stations, phscoh object
     boot_ff_arr  = fall-off frequency of the bootstrap resamples
 
+
+    References
+    ----------
+    - Bickel, P. J., Götze, F., & van Zwet, W. R. (1997). Resampling fewer than n
+      observations: gains, losses, and remedies for losses. Statistica Sinica, 7(1), 1-31.
+    - Hawthorne, J. C. (2019). Inter-station phase coherence to estimate earthquake
+      source size. Geophysical Journal International, 217(1), 507-528.
+    - Politis, D. N., & Romano, J. P. (1994). Large sample confidence regions based
+      on subsamples under minimal assumptions. The Annals of Statistics, 22(4), 2031-2050.
     """
 
 
