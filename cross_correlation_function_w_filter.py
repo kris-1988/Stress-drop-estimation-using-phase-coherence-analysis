@@ -1,23 +1,20 @@
 import obspy
 import numpy as np
 
-# This Python function, calc_xc, calculates the Normalized Cross-Correlation between two seismic waveforms (tr1 and tr2) around specific arrival time marks (pick1 and pick2).
-# The inputs are:
-# tr1 (ObsPy Trace object): The first seismic waveform.
-# tr2 (ObsPy Trace object): The second seismic waveform.
-# pick1 (ObsPy UTCDateTime): The estimated arrival time of the wave on tr1.
-# pick2 (ObsPy UTCDateTime): The estimated arrival time of the wave on tr2.
-# before_t_pick (float/int): How many seconds before the pick time the window should start.
-# after_t_pick (float/int): How many seconds after the pick time the window should end.
-# max_shift (float/int): The maximum amount of time shift which the algorithm searches for the alignment between two waveforms.
-
-def calc_xc(pick1, tr1, pick2, tr2, before_t_pick, after_t_pick, max_shift, filter=None, filter_option=None):
+def calc_xc(pick1, tr1, pick2, tr2, before_t_pick, after_t_pick, max_shift, filter_type='lowpass', 
+           freq_min=0.1, freq_max=3.0):  #filter_type = None, if filter is not considered
 
     # bandpass filter
     data1=tr1.copy()
-    if filter is not None:
-        data1.filter(filter=filter)
     data2=tr2.copy()
+
+    # apply filter to both the data1 and data2
+    if filter_type =='bandpass':
+        data1.filter('bandpass', freqmin = freq_min, freqmax = freq_max)
+        data2.filter('bandpass', freqmin = freq_min, freqmax = freq_max)
+    elif filter_type =='lowpass':
+        data1.filter('lowpass', freq = freq_max)
+        data2.filter('lowpass', freq = freq_max)
     
     # grab data for the template trace
     data1=data1.trim(starttime=pick1-before_t_pick,endtime=pick1+after_t_pick).data

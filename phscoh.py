@@ -1879,7 +1879,7 @@ def pickffreq(Cp,freq,cutoff,freqmin):
         if sml[k]==0:
             ffall[k] = freq[sml[k]]
         else:
-            ffall[k]=np.interp([0.5],np.flipud(Cp[sml[k]:(sml[k]+2),k]),
+            ffall[k]=np.interp(0.5,np.flipud(Cp[sml[k]:(sml[k]+2),k]),
                                np.flipud(np.log(freq[sml[k]:(sml[k]+2)])))
             ffall[k]=np.exp(ffall[k])
 
