@@ -49,8 +49,7 @@ Calculates the circular rupture dimension and static stress drop from the best f
 * `obspy`
 * `numpy`
 * `matplotlib`
-* `pygmt`
-* `pandas`
+
 
 
 ## Acknowledgments
