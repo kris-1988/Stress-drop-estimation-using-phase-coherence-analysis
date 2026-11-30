@@ -60,15 +60,18 @@ Calculates the circular rupture dimension and static stress drop from the best f
 * The processing steps in `data_processing.py` were written by Kris Adi Astra in his earlier Jupyter notebook. Claude Sonnet 5.5 (Anthropic, 2026) assisted in packaging them into one function.
 * `phase_coherence_bootstrap.py` was conceptualized by Kris Adi Astra, Jessica Hawthorne, and Paula Koelemeijer, incorporating the core functions from `phscoh.py`. The bootstrap and figure code come from Kris Adi Astra's earlier notebook. Claude Sonnet 5.5 (Anthropic, 2026) assisted in packaging it as a function.
 * `Stress_drop_estimation_using_phase_coherence_simp.ipynb` is based on Kris Adi Astra's earlier Jupyter notebooks. Claude Sonnet 5.5 (Anthropic, 2026) assisted in simplifying the structure of Sections 1 (signal processing) and 2 (phase coherence and bootstrap). Section 3 (stress drop estimation) was written by Kris Adi Astra.
+* Waveform handling, filtering, MSEED input/output, STA/LTA triggering and TauP travel-time calculations use [ObsPy](https://docs.obspy.org) (Beyreuther et al., 2010; Krischer et al., 2015).
 * The authors reviewed and tested the code.
 
 ## References
 
+* Beyreuther, M., Barsch, R., Krischer, L., Megies, T., Behr, Y., & Wassermann, J. (2010). ObsPy: A Python toolbox for seismology. *Seismological Research Letters*, 81(3), 530–533. https://doi.org/10.1785/gssrl.81.3.530
 * Bickel, P. J., Götze, F., & van Zwet, W. R. (1997). Resampling fewer than $n$ observations: gains, losses, and remedies for losses. *Statistica Sinica*, 7(1), 1–31.
 * Brune, J. N. (1970). Tectonic stress and the spectra of seismic shear waves from earthquakes. *Journal of Geophysical Research*, 75(26), 4997–5009. https://doi.org/10.1029/JB075i026p04997
 * Eshelby, J. D. (1957). The determination of the elastic field of an ellipsoidal inclusion, and related problems. *Proceedings of the Royal Society of London. Series A*, 241(1226), 376–396. https://doi.org/10.1098/rspa.1957.0133
 * Hawthorne, J. C., & Ampuero, J.-P. (2017). A phase coherence approach to identifying co-located earthquakes and tremor. *Geophysical Journal International*, 209(2), 623–642. https://doi.org/10.1093/gji/ggx012
 * Hawthorne, J. C., Thomas, A. M., & Ampuero, J.-P. (2019). The rupture extent of low frequency earthquakes near Parkfield, CA. *Geophysical Journal International*, 216(1), 621–639. https://doi.org/10.1093/gji/ggy429
+* Krischer, L., Megies, T., Barsch, R., Beyreuther, M., Lecocq, T., Caudron, C., & Wassermann, J. (2015). ObsPy: A bridge for seismology into the scientific Python ecosystem. *Computational Science & Discovery*, 8(1), 014003. https://doi.org/10.1088/1749-4699/8/1/014003
 * Politis, D. N., & Romano, J. P. (1994). Large sample confidence regions based on subsamples under minimal assumptions. *The Annals of Statistics*, 22(4), 2031–2050. https://doi.org/10.1214/aos/1176325770
 
 
