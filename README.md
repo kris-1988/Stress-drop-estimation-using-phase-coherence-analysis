@@ -22,21 +22,23 @@ The workflow is orchestrated through the main Jupyter Notebook and relies on six
 
 The analysis is structured sequentially across **three code cells (sections)** inside the main Jupyter Notebook:
 
-# Section 1: Signal Processing (`data_processing.py`)
+# Section 1: Signal Processing 
 Prepares the **target earthquake** (larger main event) and **reference earthquake** (smaller collocated EGF event) seismograms:
 1. **Pre-processing & Onset Detection:** Detrends, tapers, bandpass-filters, removes instrument response, merges traces, detects initial arrivals via TauP ray tracing and STA/LTA, and computes Signal-to-Noise Ratios (SNR).
 2. **Pick-Time Correction:** Refines arrival picks between target and reference waveforms using normalized cross-correlation.
 3. **Quality Control & Visualization:** Selects station recordings meeting SNR and cross-correlation thresholds and plots target vs. reference waveform comparisons.
 4. **Export:** Saves processed waveforms (`target_final.mseed` and `reference_final.mseed`) and pick/SNR tables (`_picks.csv`) into the output directory (`EXAMPLE_SEISMOGRAMS/`).
 
-# Section 2: Phase Coherence and Bootstrapping (`phase_coherence_bootstrap.py`)
+
+# Section 2: Phase Coherence and Bootstrapping 
 Reads the processed `.mseed` files from Section 1 over a specified time window (`trange`):
 1. **Inter-Station Phase Coherence:** Computes network-wide phase coherence and identifies the best fall-off frequency ($f_f$).
 2. **Bootstrap Uncertainty Analysis:** We estimate the uncertainty in the coherence profiles via bootstrap resampling of the stations. In each of 1,000 iterations, we randomly draw 80% of the stations without replacement, an $m$ -out-of- $n$ bootstrap (**Bickel et al., 1997; Politis & Romano, 1994**).
 3. **Diagnostic Visualization:** Produces a four-panel figure displaying target displacement spectra (signal vs. noise), reference displacement spectra (signal vs. noise), phase coherence with bootstrap confidence intervals and $f_f$, and the bootstrap $f_f$ distribution histogram.
 
+
 # Section 3: Rupture Diameter and Stress Drop Estimation
-Calculates the circular rupture dimension and static stress drop from the best-fitting fall-off frequency ($f_f$):
+Calculates the circular rupture dimension and static stress drop from the best fall-off frequency ($f_f$):
 1. **Rupture Diameter ($D$) & Radius ($r$):** Scales the fall-off frequency using the P-wave velocity ($V_p$) and proportionality factor ($pf$):
    $$D = \frac{pf \cdot V_p}{f_f}, \quad r = \frac{D}{2}$$
 2. **Static Stress Drop ($\Delta \sigma$):** Estimates stress drop in $\text{Pa}$ and $\text{MPa}$ using the circular crack model (**Eshelby, 1957; Brune, 1970**) and seismic moment ($M_0$):
