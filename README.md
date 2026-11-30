@@ -44,11 +44,14 @@ Calculates the circular rupture dimension and static stress drop from the best f
 2. **Static Stress Drop ($\Delta \sigma$):** Estimates stress drop in $\text{MPa}$ using the circular crack model (**Eshelby, 1957; Brune, 1970**) and seismic moment ($M_0$):
    $$\Delta \sigma = \frac{7}{16} \frac{M_0}{r^3}$$
 
+
 ## Requirements
 
-* `obspy`
-* `numpy`
-* `matplotlib`
+We recommend using a conda virtual environment to prevent dependency conflicts. Install the dependencies with:
+
+```
+pip install -r requirements.txt
+```
 
 
 
@@ -77,6 +80,6 @@ Calculates the circular rupture dimension and static stress drop from the best f
 
 
 
-*************************************************************************************************************
+*****************************************************************************
 
 
