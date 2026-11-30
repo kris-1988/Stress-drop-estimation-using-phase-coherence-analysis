@@ -1,44 +1,51 @@
-# Stress-drop-estimation-using-phase-coherence-analysis
+# Stress Drop Estimation Using Phase Coherence Analysis
 
-This repository contains a Jupyter notebook-Python-based data processing pipeline to estimate earthquake stress drop using the **inter-station phase coherence method** based on the methodology outlined by **Hawthorne (2019)** [(**GJI**)](https://doi.org/10.1093/gji/ggy429).
+This repository contains a Python- and Jupyter Notebook-based data processing pipeline to estimate earthquake stress drop using the **inter-station phase coherence method**, based on the methodology outlined by **Hawthorne (2019)** [(**GJI**)](https://doi.org/10.1093/gji/ggy429).
 
-Stress drop represents the change in average shear stress on a fault plane during an earthquake rupture. This workflow isolates the earthquake source properties from path effects by implementing an Empirical Green's Function (EGF) approach using a collocated target and reference earthquake pair. 
+Stress drop represents the change in average shear stress on a fault plane during an earthquake rupture. This workflow isolates earthquake source properties from path effects by implementing an Empirical Green's Function (EGF) approach using a collocated target and reference earthquake pair. 
 
-This repository contains four main functions:
-1. signal_preprocessing.py
-2. taup_predicted_arivals1.py
-3. cross_correlation_function.py
-4. phscoh.py
+## Repository Structure
 
-**Pipeline workflow**
+This repository contains five main helper modules alongside the primary Jupyter Notebook:
+1. `signal_preprocessing.py` — Detrends, tapers, bandpass-filters, and removes instrument response from raw seismic waveforms.
+2. `taup_predicted_arivals1.py` — Computes theoretical P-wave arrival times using the `ak135` 1D velocity model.
+3. `cross_correlation_function_w_filter.py` — Calculates normalized cross-correlation and sub-sample time shifts between waveform pairs.
+4. `phscoh.py` — Computes inter-station phase coherence across the seismic network.
+5. `phase_coherence_bootstrap.py` — Estimates phase coherence uncertainties via bootstrapping.
 
-The core analysis is driven sequentially inside the Jupyter Notebook:
+## Pipeline Workflow
 
-## 0. Import the libraries
-This notebook needs some core libraries such as:
-1. obspy
-2. numpy
-3. matplotlib
-4. pygmt
-5. pandas
+The core analysis is driven sequentially inside the main Jupyter Notebook across three primary sections:
 
-## 1. Data preparation and pre-processing: target earthquake
-This step is to process the target earthquake: the bigger one, the one we estimate the rupture diameter.
+# Section 1: Signal Processing
 
-## 2. Data preparation and pre-processing: reference earthquake
-This step is to process the reference earthquake: the smaller earthquake that we use to remove the Green's function.
+#### 0. Import Libraries
+This notebook requires the following core Python libraries:
+* `obspy`
+* `numpy`
+* `matplotlib`
+* `pygmt`
+* `pandas`
 
-## 3. Plot pair of earthquake and the stations
-The spatial visualisation of the target earthquake, reference earthquake, and the seismic network used in the analysis.
+#### 1. Data Preparation and Pre-processing: Target Earthquake
+Processes the target earthquake (the larger event for which the rupture diameter and stress drop are estimated).
 
-## 4. Onset pick time correction
-This section is to refine the pick time of onset detection between target and reference seismogram by implementing cross-correlation pic correction technique.
+#### 2. Data Preparation and Pre-processing: Reference Earthquake
+Processes the reference earthquake (the smaller, collocated event used as an Empirical Green's Function to remove path and site effects).
 
-## 5. Final signal selection
-In this section, the final seismograms for phase-coherence analysis are selected by imposing SNR and cross-correlation factor criteria.
+#### 3. Onset Pick-Time Correction
+Refines the arrival-time picks between the target and reference seismograms using a waveform cross-correlation pick-correction technique.
 
-## 6. Phase Coherence
-In this section, interstation phase coherence is calculated.
+#### 4. Final Signal Selection
+Filters and selects the final high-quality seismograms for phase-coherence analysis by imposing Signal-to-Noise Ratio (SNR) and cross-correlation threshold criteria.
 
 
-## 7. Stress drop estimation
+# Section 2: Phase Coherence and Bootstrapping
+
+#### 6. Phase Coherence
+Calculates inter-station phase coherence across the selected station pairs, using bootstrapping to quantify measurement uncertainty.
+
+
+### Section 3: Stress Drop Estimation
+
+# 7. Rupture Diameter and Stress Drop Calculation
