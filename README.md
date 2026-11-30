@@ -2,7 +2,7 @@
 
 This repository contains a Python- and Jupyter Notebook-based data processing pipeline to estimate earthquake stress drop using the **inter-station phase coherence method**, following the methodology outlined by **Hawthorne (2019)** [(**GJI**)](https://doi.org/10.1093/gji/ggy429).
 
-Static stress drop ($\Delta \sigma$) represents the change in average shear stress on a fault plane during an earthquake rupture. This workflow isolates the target earthquake's Apparent Source Time Function (ASTF) from path and site effects by implementing an Empirical Green's Function (EGF) approach using a collocated target and reference earthquake pair.
+Static stress drop ($\Delta \sigma$) represents the change in average shear stress on a fault plane during an earthquake rupture. This workflow isolates the target earthquake's Apparent Source Time Function (ASTF) from path effects by implementing an Empirical Green's Function (EGF) approach using a collocated target and reference earthquake pair.
 
 ## Repository Structure
 
@@ -41,7 +41,7 @@ Reads the processed `.mseed` files from Section 1 over a specified time window (
 Calculates the circular rupture dimension and static stress drop from the best fall-off frequency ($f_f$):
 1. **Rupture Diameter ($D$) & Radius ($r$):** Scales the fall-off frequency using the P-wave velocity ($V_p$) and proportionality factor ($pf$):
    $$D = \frac{pf \cdot V_p}{f_f}, \quad r = \frac{D}{2}$$
-2. **Static Stress Drop ($\Delta \sigma$):** Estimates stress drop in $\text{Pa}$ and $\text{MPa}$ using the circular crack model (**Eshelby, 1957; Brune, 1970**) and seismic moment ($M_0$):
+2. **Static Stress Drop ($\Delta \sigma$):** Estimates stress drop in $\text{MPa}$ using the circular crack model (**Eshelby, 1957; Brune, 1970**) and seismic moment ($M_0$):
    $$\Delta \sigma = \frac{7}{16} \frac{M_0}{r^3}$$
 
 ## Requirements
