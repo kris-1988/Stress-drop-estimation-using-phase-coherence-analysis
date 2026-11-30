@@ -1,6 +1,6 @@
 # Stress Drop Estimation Using Inter-Station Phase Coherence
 
-This repository contains a Python- and Jupyter Notebook-based data processing pipeline to estimate earthquake stress drop using the **inter-station phase coherence method**, following the methodology outlined by **Hawthorne (2019)** [(**GJI**)](https://doi.org/10.1093/gji/ggy429).
+This repository contains a Python- and Jupyter Notebook-based data processing pipeline to estimate earthquake stress drop using the **inter-station phase coherence method**, following the methodology of [Hawthorne and Ampuero (2017)](https://doi.org/10.1093/gji/ggx012) and [Hawthorne et al. (2019)](https://doi.org/10.1093/gji/ggy429).
 
 Static stress drop ($\Delta \sigma$) represents the change in average shear stress on a fault plane during an earthquake rupture. This workflow isolates the target earthquake's Apparent Source Time Function (ASTF) from path effects by implementing an Empirical Green's Function (EGF) approach using a co-located target and reference earthquake pair.
 
@@ -67,7 +67,8 @@ Calculates the circular rupture dimension and static stress drop from the best f
 * Bickel, P. J., Götze, F., & van Zwet, W. R. (1997). Resampling fewer than $n$ observations: gains, losses, and remedies for losses. *Statistica Sinica*, 7(1), 1–31.
 * Brune, J. N. (1970). Tectonic stress and the spectra of seismic shear waves from earthquakes. *Journal of Geophysical Research*, 75(26), 4997–5009. https://doi.org/10.1029/JB075i026p04997
 * Eshelby, J. D. (1957). The determination of the elastic field of an ellipsoidal inclusion, and related problems. *Proceedings of the Royal Society of London. Series A*, 241(1226), 376–396. https://doi.org/10.1098/rspa.1957.0133
-* Hawthorne, J. C. (2019). Inter-station phase coherence to estimate earthquake source size. *Geophysical Journal International*, 217(1), 507–528. https://doi.org/10.1093/gji/ggy429
+* Hawthorne, J. C., & Ampuero, J.-P. (2017). A phase coherence approach to identifying co-located earthquakes and tremor. *Geophysical Journal International*, 209(2), 623–642. https://doi.org/10.1093/gji/ggx012
+* Hawthorne, J. C., Thomas, A. M., & Ampuero, J.-P. (2019). The rupture extent of low frequency earthquakes near Parkfield, CA. *Geophysical Journal International*, 216(1), 621–639. https://doi.org/10.1093/gji/ggy429
 * Politis, D. N., & Romano, J. P. (1994). Large sample confidence regions based on subsamples under minimal assumptions. *The Annals of Statistics*, 22(4), 2031–2050. https://doi.org/10.1214/aos/1176325770
 
 
