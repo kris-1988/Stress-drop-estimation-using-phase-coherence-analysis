@@ -46,6 +46,6 @@ Filters and selects the final high-quality seismograms for phase-coherence analy
 Calculates inter-station phase coherence across the selected station pairs, using bootstrapping to quantify measurement uncertainty.
 
 
-### Section 3: Stress Drop Estimation
+# Section 3: Stress Drop Estimation
 
-# 7. Rupture Diameter and Stress Drop Calculation
+#### 7. Rupture Diameter and Stress Drop Calculation
