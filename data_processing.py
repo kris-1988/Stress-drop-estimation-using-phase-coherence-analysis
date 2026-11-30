@@ -12,7 +12,7 @@ import taup_predicted_arrivals1
 import cross_correlation_function_w_filter
 from taup_predicted_arrivals1 import predict_arrivals
 
-# This function runs sections 1, 2, 4 and 5 of the notebook in one step, until one step before the phase coherence.
+# This function runs:
 # 1. target earthquake: catalog, seismograms, pre-processing, onset detection (ray tracing, STA/LTA), SNR
 # 2. reference earthquake: the same steps
 # 4. onset pick time correction by cross-correlation
