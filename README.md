@@ -59,7 +59,7 @@ Calculates the circular rupture dimension and static stress drop from the best f
 * `signal_preprocessing.py`, `taup_predicted_arrivals1.py` and `cross_correlation_function_w_filter.py` were written by Kris Adi Astra.
 * The processing steps in `data_processing.py` were written by Kris Adi Astra in his earlier Jupyter notebook. Claude Sonnet 5.5 (Anthropic, 2026) assisted in packaging them into one function.
 * `phase_coherence_bootstrap.py` was conceptualized by Kris Adi Astra, Jessica Hawthorne, and Paula Koelemeijer, incorporating the core functions from `phscoh.py`. The bootstrap and figure code come from Kris Adi Astra's earlier notebook. Claude Sonnet 5.5 (Anthropic, 2026) assisted in packaging it as a function.
-* `Stress_drop_estimation_using_phase_coherence_simp.ipynb` is based on Kris Adi Astra's earlier Jupyter notebooks. The structure of Sections 1 (signal processing) and 2 (phase coherence and bootstrap) was made with assistance from Claude Sonnet 5.5 (Anthropic, 2026). Section 3 (stress drop estimation) was written by Kris Adi Astra.
+* `Stress_drop_estimation_using_phase_coherence_simp.ipynb` is based on Kris Adi Astra's earlier Jupyter notebooks. Claude Sonnet 5.5 (Anthropic, 2026) assisted in simplifying the structure of Sections 1 (signal processing) and 2 (phase coherence and bootstrap). Section 3 (stress drop estimation) was written by Kris Adi Astra.
 * The authors reviewed and tested the code.
 
 ## References
