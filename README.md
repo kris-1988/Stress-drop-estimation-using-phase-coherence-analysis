@@ -2,7 +2,7 @@
 
 This repository contains a Python- and Jupyter Notebook-based data processing pipeline to estimate earthquake stress drop using the **inter-station phase coherence method**, following the methodology outlined by **Hawthorne (2019)** [(**GJI**)](https://doi.org/10.1093/gji/ggy429).
 
-Static stress drop ($\Delta \sigma$) represents the change in average shear stress on a fault plane during an earthquake rupture. This workflow isolates the target earthquake's Apparent Source Time Function (ASTF) from path effects by implementing an Empirical Green's Function (EGF) approach using a collocated target and reference earthquake pair.
+Static stress drop ($\Delta \sigma$) represents the change in average shear stress on a fault plane during an earthquake rupture. This workflow isolates the target earthquake's Apparent Source Time Function (ASTF) from path effects by implementing an Empirical Green's Function (EGF) approach using a co-located target and reference earthquake pair.
 
 ## Repository Structure
 
@@ -33,7 +33,7 @@ Prepares the **target earthquake** (larger main event) and **reference earthquak
 # Section 2: Phase Coherence and Bootstrapping 
 Reads the processed `.mseed` files from Section 1 over a specified time window (`trange`):
 1. **Inter-Station Phase Coherence:** Computes network-wide phase coherence and identifies the best fall-off frequency ($f_f$).
-2. **Bootstrap Uncertainty Analysis:** We estimate the uncertainty in the coherence profiles via bootstrap resampling of the stations. In each of 1,000 iterations, we randomly draw 80% of the stations without replacement, an $m$ -out-of- $n$ bootstrap (**Bickel et al., 1997; Politis & Romano, 1994**).
+2. **Bootstrap uncertainty analysis:** We estimate the uncertainty in the coherence profiles via bootstrap resampling of the stations. In each of 1,000 iterations, we randomly draw 80% of the stations without replacement, an $m$ -out-of- $n$ bootstrap (**Bickel et al., 1997; Politis & Romano, 1994**).
 3. **Diagnostic Visualization:** Produces a four-panel figure displaying target displacement spectra (signal vs. noise), reference displacement spectra (signal vs. noise), phase coherence with bootstrap confidence intervals and $f_f$, and the bootstrap $f_f$ distribution histogram.
 
 
