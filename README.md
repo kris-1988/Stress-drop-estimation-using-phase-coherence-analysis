@@ -50,7 +50,7 @@ Calculates the circular rupture dimension and static stress drop from the best f
 We recommend using a conda virtual environment to prevent dependency conflicts. Install the dependencies with:
 
 ```
-pip install -r requirements.txt
+pip install -r Requirements.txt
 ```
 
 
